@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0C" />
+    <title>Arrow Escape — Tactile Minimal Logic Puzzle Game</title>
+    <meta
+      name="description"
+      content="Untangle geometric arrows, plan every move, and clear endless zero-deadlock logic puzzles in Arrow Escape. Play Classic, Daily Challenge, or Zen Mode."
+    />
+    <style>
+      :root {
+        --bg: #0a0a0c;
+        --card: #141418;
+        --modal: #1e1e24;
+        --border: #27272f;
+        --violet: #7c3aed;
+        --violet-bright: #8b5cf6;
+        --amber: #f59e0b;
+        --emerald: #10b981;
+        --cyan: #22d3ee;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 10, 12, 0.92);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .nav {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--violet);
+        display: grid;
+        place-items: center;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .hero {
+        padding: 64px 0 48px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 40px 0 32px;
+        }
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(124, 58, 237, 0.14);
+        color: #c4b5fd;
+        border: 1px solid rgba(124, 58, 237, 0.35);
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.12;
+        margin: 16px 0 14px;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        font-size: 17px;
+        color: var(--muted);
+        margin: 0 0 28px;
+        max-width: 54ch;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 14px;
+        background: var(--violet);
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .btn-primary:hover {
+        background: #6d28d9;
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .btn-secondary:hover {
+        color: var(--text);
+        border-color: #3f3f46;
+      }
+      .board-preview {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .board-svg {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: #0c0c10;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+      .section {
+        padding: 40px 0;
+      }
+      .section-title {
+        font-size: 24px;
+        margin: 0 0 8px;
+      }
+      .section-sub {
+        color: var(--muted);
+        margin: 0 0 24px;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 40px;
+        margin-top: 32px;
+        color: var(--subtle);
+        font-size: 13px;
+      }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 18px;
+      }
+      .footer-links a:hover {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="./index.html" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H18M18 12L12 6M18 12L12 18"
+                stroke="#F4F4F5"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>ARROW ESCAPE</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#modes">Game Modes</a>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="pill">Tactile Dark-Mode Logic Puzzle</span>
+          <h1>Untangle Every Arrow. Clear the Board.</h1>
+          <p class="lead">
+            Arrow Escape is a clean, distraction-free logic puzzle game. Inspect the path ahead of
+            each geometric arrow, tap in the right order so none collide, and watch them glide off
+            the grid.
+          </p>
+          <div class="cta-row">
+            <!-- Replace # with your live Google Play Store URL once published -->
+            <a href="#download" id="download" class="btn-primary">
+              Get it on Google Play (Coming Soon)
+            </a>
+            <a href="./privacy-policy.html" class="btn-secondary">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div class="board-preview" aria-hidden="true">
+          <svg class="board-svg" viewBox="0 0 320 320" fill="none">
+            <g fill="#27272F">
+              <circle cx="50" cy="50" r="2.5" /><circle cx="105" cy="50" r="2.5" />
+              <circle cx="160" cy="50" r="2.5" /><circle cx="215" cy="50" r="2.5" />
+              <circle cx="270" cy="50" r="2.5" />
+              <circle cx="50" cy="105" r="2.5" /><circle cx="105" cy="105" r="2.5" />
+              <circle cx="160" cy="105" r="2.5" /><circle cx="215" cy="105" r="2.5" />
+              <circle cx="270" cy="105" r="2.5" />
+              <circle cx="50" cy="160" r="2.5" /><circle cx="105" cy="160" r="2.5" />
+              <circle cx="160" cy="160" r="2.5" /><circle cx="215" cy="160" r="2.5" />
+              <circle cx="270" cy="160" r="2.5" />
+              <circle cx="50" cy="215" r="2.5" /><circle cx="105" cy="215" r="2.5" />
+              <circle cx="160" cy="215" r="2.5" /><circle cx="215" cy="215" r="2.5" />
+              <circle cx="270" cy="215" r="2.5" />
+              <circle cx="50" cy="270" r="2.5" /><circle cx="105" cy="270" r="2.5" />
+              <circle cx="160" cy="270" r="2.5" /><circle cx="215" cy="270" r="2.5" />
+              <circle cx="270" cy="270" r="2.5" />
+            </g>
+            <!-- Cyan bent arrow pointing right -->
+            <path d="M50 105 H105 V50 H205" stroke="#22D3EE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="222,50 198,37 198,63" fill="#22D3EE" />
+            <!-- Violet bent arrow pointing up -->
+            <path d="M160 270 V160 H105 V118" stroke="#A78BFA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="105,101 92,125 118,125" fill="#A78BFA" />
+            <!-- Emerald arrow pointing right -->
+            <path d="M50 215 H105 V270 H255" stroke="#34D399" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="272,270 248,257 248,283" fill="#34D399" />
+            <!-- Amber arrow pointing down -->
+            <path d="M270 105 V195" stroke="#FBBF24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="270,212 257,188 283,188" fill="#FBBF24" />
+          </svg>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <h2 class="section-title">Designed for Pure Logic</h2>
+        <p class="section-sub">Every puzzle is verified solvable before you ever see the board.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="badge" style="background: rgba(16, 185, 129, 0.14); color: #34d399;">
+              ZERO DEADLOCKS
+            </span>
+            <h3>100% Solvable Boards</h3>
+            <p>
+              Our procedural solver validates every level with iterative raycast peeling so you
+              never face an impossible grid.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background: rgba(139, 92, 246, 0.14); color: #a78bfa;">
+              ENDLESS STAGES
+            </span>
+            <h3>Scales With Your Skill</h3>
+            <p>
+              Progress from quick 4×4 warmups to deeply intertwined 8×8 arrow mazes, earning up to
+              3 stars on every stage.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24;">
+              SMART TOOLS
+            </span>
+            <h3>Undo &amp; Solver Hints</h3>
+            <p>
+              Step back anytime with Undo, or unlock a solver-verified hint that highlights a
+              guaranteed clear arrow.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="modes" class="section">
+        <h2 class="section-title">Three Ways to Play</h2>
+        <p class="section-sub">Play for precision, daily streaks, or stress-free relaxation.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Classic Mode</h3>
+            <p>
+              3 hearts per stage, 3-star ratings, personal best moves, and endless progression.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Daily Challenge</h3>
+            <p>
+              A fresh 7×7 puzzle generated for each calendar day so you can build your Daily
+              Streak.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Zen Mode</h3>
+            <p>
+              Unlimited hearts and zero game-over pressure—just pure, tactile arrow untangling.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>
+          <strong>Arrow Escape</strong> · Package ID: <code>com.nexgridplay.arrowescape</code>
+        </div>
+        <div class="footer-links">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="mailto:support@arrowescape.example.com">Contact Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
